@@ -64,25 +64,20 @@ def train_random_forest(X_train, y_train,
        AND a random subset of features.
     2. Each tree makes its own prediction.
     3. Average all predictions → final prediction.
-    The "wisdom of crowds" reduces variance (overfitting) while keeping
-    the ability to capture complex patterns.
-
-    KEY HYPERPARAMETERS:
-    • n_estimators = 200 — more trees = more stable, but diminishing
-      returns past ~200.
-    • max_depth = 15 — caps tree complexity to prevent memorisation.
+    Using 50 trees and max_depth=10 to keep the saved model file size
+    well under GitHub's 100MB limit for deployment.
     """
     model = RandomForestRegressor(
-        n_estimators=n_estimators,
-        max_depth=max_depth,
-        random_state=random_state,
+        n_estimators=50,
+        max_depth=10,
+        random_state=42,
         n_jobs=-1,            # use all CPU cores
     )
     model.fit(X_train, y_train)
     print(f"  Random Forest trained successfully")
-    print(f"    Trees     : {n_estimators}")
-    print(f"    Max depth : {max_depth}")
-    print(f"    Features  : {X_train.shape[1]}")
+    print(f"    Trees     : {model.n_estimators}")
+    print(f"    Max depth : {model.max_depth}")
+    print(f"    Features  : {model.n_features_in_}")
     return model
 
 

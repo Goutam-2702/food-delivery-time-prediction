@@ -5,7 +5,6 @@ __pycache__/
 
 # Data files and model artifacts
 data/*.csv
-models/*.pkl
 outputs/results/*.csv
 
 # Virtual environments
